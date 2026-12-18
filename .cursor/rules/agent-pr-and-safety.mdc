@@ -1,0 +1,16 @@
+---
+description: Agent PR, merge, and production safety policy for this repository
+alwaysApply: true
+---
+# Agent policy (draft only, never merge)
+
+Agents working in this repository must follow these rules:
+
+- Open **draft** pull requests only. Mark a PR ready for review only when Jeffrey explicitly requests it.
+- **Agents in this repository never merge.** Jeffrey merges. Do not run `gh pr merge` (or `origin pr merge`) in any form, do not squash-merge your own PR, and do not merge a PR another agent opened.
+- **Never `gh pr merge --auto`.** Do not enable GitHub auto-merge or arm any merge-when-ready behavior. Auto-merge can land a PR with no further human review.
+- **Green CI is required, but it is not merge authority.** Every CI check on the PR's current head SHA must be **completed** with conclusion **success** before you report the PR as ready for Jeffrey: no checks pending, and none skipped because a required check failed. If the head SHA moves, re-run and re-verify.
+- **No sensitive paths.** PRs touching database migration paths (`migrations/`, `drizzle/`, or any other SQL migration directory), backfill or live-data scripts, or secrets and environment configuration stay **draft** and wait for Jeffrey. Agents never merge changes to those paths.
+- **Exception (Jeffrey opt-in playbooks only).** The only actions that may go beyond the draft-only rule above happen when Jeffrey explicitly invokes one of these by name in the same task: the **shipping**, **autonomous-run**, or **autopilot-full** playbook under `poteto-mode/playbooks/`, or the **principle-never-block-on-the-human** skill. Nothing else expands agent authority, and even then the merge itself stays Jeffrey's.
+- No live database writes, no production workflow re-runs, and no destructive production operations unless the operator explicitly requests them in the same message.
+- Babysit and opening-a-pr playbooks in pstack apply this policy: create and update PRs as drafts (`draft: true` on PR tools; `gh pr create --draft` when using GitHub CLI).
